@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Manage Users{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h3>Manage Users</h3>
+    <table class="table table-striped mt-3">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Username</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="users"></tbody>
+    </table>
+</div>
+
+<script>
+    // CSRF token for POST requests
+    const csrftoken = '{{ csrf_token }}';
+
+    function loadUsers() {
+        fetch("{% url 'accounts:admin_users_list' %}")
+        .then(response => response.json())
+        .then(data => {
+            let tbody = "";
+            data.users.forEach(u => {
+                tbody += `<tr>
+                    <td>${u.id}</td>
+                    <td>${u.username}</td>
+                    <td>${u.status}</td>
+                    <td>
+                        <button onclick="updateUserStatus(${u.id}, 'approve')" class="btn btn-success btn-sm">Approve</button>
+                        <button onclick="updateUserStatus(${u.id}, 'disable')" class="btn btn-danger btn-sm">Disable</button>
+                        <button onclick="updateUserStatus(${u.id}, 'reject')" class="btn btn-warning btn-sm">Reject</button>
+                    </td>
+                </tr>`;
+            });
+            document.getElementById("users").innerHTML = tbody;
+        });
+    }
+
+    function updateUserStatus(id, action) {
+        fetch("{% url 'accounts:user_status' %}", {
+            method: "POST",
+            headers: { 
+                "Content-Type": "application/json",
+                "X-CSRFToken": csrftoken
+            },
+            body: JSON.stringify({ user_id: id, action: action })
+        })
+        .then(response => response.json())
+        .then(() => loadUsers());
+    }
+
+    // Load users when page loads
+    loadUsers();
+</script>
+{% endblock %}

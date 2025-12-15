@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Beloved Financial System{% endblock %}
+
+{% block content %}
+<div class="text-center mt-5">
+    <h1>Welcome to Beloved Financial Management System</h1>
+    <p class="lead">
+        Beloved System is your centralized finance and user management platform.
+        Track monthly finances, tithe, and expenditures with ease.
+    </p>
+    <p>
+        Manage users, view dashboards, and generate reports—all in one place.
+    </p>
+
+    <a href="{% url 'accounts:login' %}" class="btn btn-primary btn-lg mt-3">
+        Enter App
+    </a>
+</div>
+{% endblock %}

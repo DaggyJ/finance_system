@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Monthly Finance Report{% endblock %}
+
+{% block content %}
+<h1>Monthly Finance Report</h1>
+<button class="print-btn" onclick="window.print()">Print Report</button>
+
+<table class="report-table">
+    <thead>
+        <tr>
+            <th>Month</th>
+            <th>Total USD</th>
+            <th>Total Ksh</th>
+            <th>Total Expenditure</th>
+            <th>Total Tithe</th>
+            <th>Balance Carried Forward</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for record in records %}
+        <tr>
+            <td>{{ record.month|date:"F Y" }}</td>
+            <td>{{ record.total_usd_received|floatformat:2 }}</td>
+            <td>{{ record.total_ksh|floatformat:2 }}</td>
+            <td>{{ record.total_expenditure|floatformat:2 }}</td>
+            <td>{{ record.total_tithe_received|floatformat:2 }}</td>
+            <td>{{ record.balance_carried_forward|floatformat:2 }}</td>
+        </tr>
+        {% if record.notes %}
+        <tr>
+            <td colspan="6" class="notes">
+                <strong>Notes:</strong> {{ record.notes }}
+            </td>
+        </tr>
+        {% endif %}
+        {% empty %}
+        <tr>
+            <td colspan="6">No records found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

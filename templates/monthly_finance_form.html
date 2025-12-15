@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+{% if form.instance.pk %}Edit Monthly Record{% else %}Add Monthly Record{% endif %}
+{% endblock %}
+
+{% block content %}
+<h1>{% if form.instance.pk %}Edit{% else %}Add{% endif %} Monthly Record</h1>
+
+<form method="post">
+    {% csrf_token %}
+
+    <!-- Month -->
+    <div class="mb-3">
+        {{ form.month.label_tag }}
+        {{ form.month }}
+        {% if form.month.errors %}<div class="text-danger">{{ form.month.errors }}</div>{% endif %}
+    </div>
+
+    <!-- Total USD -->
+    <div class="mb-3">
+        {{ form.total_usd_received.label_tag }}
+        {{ form.total_usd_received }}
+        {% if form.total_usd_received.errors %}<div class="text-danger">{{ form.total_usd_received.errors }}</div>{% endif %}
+    </div>
+
+    <!-- Conversion Rate -->
+    <div class="mb-3">
+        {{ form.conversion_rate.label_tag }}
+        {{ form.conversion_rate }}
+        {% if form.conversion_rate.errors %}<div class="text-danger">{{ form.conversion_rate.errors }}</div>{% endif %}
+    </div>
+
+    <!-- Total KES (Auto) -->
+    <div class="mb-3">
+        <label>Total Received in KES (Auto)</label>
+        <input type="text" id="total_ksh_display" class="form-control" readonly>
+    </div>
+
+    <!-- Expenditure Breakdown -->
+    <h4>Expenditure Breakdown (KES)</h4>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Description</th>
+                <th>Amount</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Pastor's Token</td>
+                <td>{{ form.pastor_token }}</td>
+            </tr>
+            <tr>
+                <td>Conference</td>
+                <td>{{ form.conference }}</td>
+            </tr>
+            <tr>
+                <td>Seminar</td>
+                <td>{{ form.seminar }}</td>
+            </tr>
+            <tr>
+                <td>Miscellaneous</td>
+                <td>{{ form.miscellaneous }}</td>
+            </tr>
+            <tr>
+                <td><strong>Total Expenditure (Auto)</strong></td>
+                <td><input type="text" id="total_expenditure_display" class="form-control" readonly></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- Hidden total_expenditure field -->
+    {{ form.total_expenditure }}
+
+    <!-- Total Tithe -->
+    <div class="mb-3">
+        {{ form.total_tithe_received.label_tag }}
+        {{ form.total_tithe_received }}
+        {% if form.total_tithe_received.errors %}<div class="text-danger">{{ form.total_tithe_received.errors }}</div>{% endif %}
+    </div>
+
+    <!-- Notes -->
+    <div class="mb-3">
+        {{ form.notes.label_tag }}
+        {{ form.notes }}
+        {% if form.notes.errors %}<div class="text-danger">{{ form.notes.errors }}</div>{% endif %}
+    </div>
+
+    <button type="submit" class="btn btn-primary">{% if form.instance.pk %}Update{% else %}Add{% endif %}</button>
+</form>
+
+<div class="mt-3">
+    <a href="{% url 'financial:monthly_finance_list' %}">Back to List</a>
+</div>
+
+{% endblock %}
